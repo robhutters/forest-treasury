@@ -2,3 +2,5 @@ The Forest Treasury v0.3
 Replace existing repository files with these files. Existing saved counters migrate automatically. New game opens counter selection. Mode switches independent views. Arrows navigate/adjust; M toggles mode. Enter reserved. Phase sequence wraps after cleanup. Offline cache v3. Close and reopen installed app online after deployment.
 
  v0.4: Tap Monarch (or press C) to toggle your monarchy. The status persists and resets on New game. Your End step in phase mode displays a draw reminder while active. Track your own turn phases only. Toggle off when another player becomes monarch.
+
+v0.5: five grouped own-turn screens. Default carousel: Life, Opponent, Tax, Seedborn Muse, Wilderness Reclamation, Radagast, Monarchy. Select a status square and press + / up to enable, - / down to disable. Existing numerical values and monarchy migrate; old optional counters remain available in New game setup. Seedborn reminder anticipates opposing untap from your end screen; Radagast reminder does not track spell usage. C still toggles monarchy. M switches modes.
