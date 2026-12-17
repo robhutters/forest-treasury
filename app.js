@@ -32,4 +32,19 @@ window.addEventListener('keydown',e=>{if(!$('manager').hidden){if(e.key==='Escap
 function manage(){const list=$('entries');list.replaceChildren();custom.forEach((name,j)=>{const i=j+11;const row=document.createElement('div');const input=document.createElement('input');input.value=name;input.onchange=()=>{if(input.value.trim()){custom[j]=names[i]=input.value.trim();persist();render();}};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete '+name+'?'))return;custom.splice(j,1);names.splice(i,1);initial.splice(i,1);values.splice(i,1);enabled=enabled.filter(x=>x!==i).map(x=>x>i?x-1:x);selected=0;persist();render();manage();};row.append(input,del);list.append(row);});rules.forEach((r,i)=>{const row=document.createElement('div');const on=document.createElement('input');on.type='checkbox';on.checked=r.on;on.onchange=()=>{r.on=on.checked;persist();render();};const label=document.createElement('span');label.textContent=r.name+' — '+r.action;const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{$('kind').value='reminder';$('entryName').value=r.name;$('entryPhase').value=r.phase;$('entryAction').value=r.action;$('entryForm').dataset.edit=i;kindChange();};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete reminder?'))return;rules.splice(i,1);done=[];persist();render();manage();};row.append(on,label,edit,del);list.append(row);});$('manager').hidden=false;$('entryName').focus();}
 function kindChange(){$('ruleFields').hidden=$('kind').value!=='reminder';}
 $('kind').onchange=kindChange;$('closeManager').onclick=()=>{$('manager').hidden=true;$('manage').focus();};$('entryForm').onsubmit=e=>{e.preventDefault();const name=$('entryName').value.trim();if(!name)return;if($('kind').value==='counter'){custom.push(name);names.push(name);initial.push(0);values.push(0);enabled.push(names.length-1);selected=names.length-1;}else{const action=$('entryAction').value.trim();if(!action)return;const r={name,action,phase:Number($('entryPhase').value),on:true};const edit=$('entryForm').dataset.edit;if(edit!==undefined){rules[Number(edit)]=r;delete $('entryForm').dataset.edit;}else rules.push(r);done=[];}$('entryForm').reset();kindChange();persist();render();manage();};
-render();if('serviceWorker'  in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  let reloading=false;
+  let controlled=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(controlled&&!reloading){reloading=true;location.reload();}
+    controlled=true;
+  });
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+    const check=()=>registration.update().catch(console.warn);
+    check();
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+    window.addEventListener('online',check);
+    window.addEventListener('pageshow',check);
+  }).catch(console.warn);
+}

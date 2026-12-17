@@ -8,3 +8,6 @@ v0.5: five grouped own-turn screens. Default carousel: Life, Opponent, Tax, Seed
 v0.6: Life and Opponent fixed in first two squares. Select either to adjust with +/-; select right square to adjust, tap again to cycle, or use left/right arrows to cycle. Add/edit opens custom counters and phase reminders; custom entries persist and survive new games. Done acknowledges one reminder; reminders reset on forward turn wrap. Existing v0.5 state migrates. Replace repository files, deploy, then reopen online. Back up existing files first. Browser/device testing still required.
 
  v0.6.1: side-by-side phase and reminder list; no confirmations. A opens editor, Escape closes, Tab/Enter navigate forms. Landscape manifest retained with rotated portrait CSS fallback.
+
+
+v0.6.2: Network-first service worker with offline fallback, explicit update checks on launch/resume/reconnect, automatic reload on controller replacement, and visible version. Existing localStorage key unchanged.
