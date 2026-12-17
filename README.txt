@@ -11,3 +11,7 @@ v0.6: Life and Opponent fixed in first two squares. Select either to adjust with
 
 
 v0.6.2: Network-first service worker with offline fallback, explicit update checks on launch/resume/reconnect, automatic reload on controller replacement, and visible version. Existing localStorage key unchanged.
+
+ v0.6.3: Editor follows device orientation, opens without text input focus, and adapts to the virtual keyboard. Board retains CSS landscape fallback. Manifest allows rotation.
+
+ v0.6.4: Phase steps moved into left column; 2rem left padding and vertically centered phase labels. Includes v0.6.3 editor changes.

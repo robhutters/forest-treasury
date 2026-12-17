@@ -19,5 +19,5 @@
       "type": "image/png"
     }
   ],
-  "orientation": "landscape"
+  "orientation": "any"
 }
