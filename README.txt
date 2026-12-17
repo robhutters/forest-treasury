@@ -15,3 +15,5 @@ v0.6.2: Network-first service worker with offline fallback, explicit update chec
  v0.6.3: Editor follows device orientation, opens without text input focus, and adapts to the virtual keyboard. Board retains CSS landscape fallback. Manifest allows rotation.
 
  v0.6.4: Phase steps moved into left column; 2rem left padding and vertically centered phase labels. Includes v0.6.3 editor changes.
+
+ v0.6.5: Remove phase divider; uppercase action -- card labels, with 2rem top padding.
