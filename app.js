@@ -36,7 +36,7 @@ controllerInput.addEventListener('input',()=>{controllerInput.value='';});
 root.addEventListener('pointerup',()=>{if(controllerActive&&$('manager').hidden&&$('setup').hidden)controllerInput.focus({preventScroll:true});});
 function navigateController(d){if(mode==='phase'){move(d);return;}if(customBrowse){cycle(d);return;}const a=[0,6,...(pool().length?[current()]:[])];const i=a.indexOf(selected);select(a[(i+d+a.length)%a.length]);}
 function controllerC(){if(mode==='phase'){toggleMonarch();return;}if(selected===0||selected===6||!pool().length){toggleMonarch();return;}customBrowse=!customBrowse;render();}
-function controllerAdjust(d){if(customBrowse)return;if(mode==='phase')return;adjust(d);}
+function controllerAdjust(d){if(mode==='phase')return;adjust(d);}
 window.addEventListener('keydown',e=>{
   if(!$('manager').hidden){if(e.key==='Escape'){e.preventDefault();$('closeManager').click();}return;}
   if(!$('setup').hidden){if(e.key==='Escape'){$('cancel').click();e.preventDefault();}return;}
