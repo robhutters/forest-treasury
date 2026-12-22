@@ -23,3 +23,5 @@ v0.6.2: Network-first service worker with offline fallback, explicit update chec
 V0.7.1: Tap Enable controller on iPhone. Knob rotates between three boxes or phases; press switches mode. A/B decrease/increase (OFF/ON for toggles). C enters/exits custom browsing when custom box selected; rotation browses without modifying values. C elsewhere toggles Monarch. A/B inactive during browsing or phases. Re-enable controller if focus is lost.
 
 V0.7.2: A/B also adjust the selected custom counter while browsing, without exiting browsing. All other controller behavior unchanged.
+
+V0.7.3: Safe-area-aware New Game setup, scrollable two-column counter groups, select/clear optional counters, remembered controller preference, header focus indicator, no dedicated Monarch header button. Life and Opponent remain fixed. Controller mappings unchanged. Tap controller icon to restore focus if needed.
