@@ -114,8 +114,26 @@ header h1{font-size:21px}
 #setup button{height:52px;min-width:110px;padding:0 18px;font-size:17px;white-space:nowrap}
 #setup #start{min-width:174px;background:#d9c18c;color:#14271e;font-weight:bold}
 @media(max-width:850px){.choiceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* iPad phase panel */
+main.phase-view{touch-action:pan-y}
+main #phase{flex:1 1 0%;min-height:0;height:auto;max-height:none;grid-template-columns:34% 66%;grid-template-rows:minmax(0,1fr);grid-gap:0;border-radius:14px}
+#phase .phaseLeft{padding:24px 12px 24px 32px}
+#phase #phaseInfo{font:600 16px/1.35 system-ui;letter-spacing:1.6px}
+#phase #phaseName{font:bold 39px/1.1 Georgia,serif;margin:14px 0}
+#phase #phaseSteps{font:22px/1.45 Georgia,serif}
+#phase .phaseRight{display:block;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:32px 32px 24px 12px}
+#phase #reminder{font:bold 28px/1.22 Georgia,serif;word-wrap:break-word;word-break:break-word}
+#phase #reminder li{padding:0 0 16px}
+#phase #reminder li+li{border-top:1px solid #53674e;margin:0;padding-top:16px}
+#phase #reminder li:last-child{padding-bottom:0}
+#phase .source{display:block;font:600 17px/1.32 system-ui;color:#c1d5b9;letter-spacing:1px;margin-top:6px}
+#phase #reminder.compact{font-size:24px}
+#phase #reminder.compact li{padding-bottom:10px}
+#phase #reminder.compact li+li{padding-top:10px}
+#phase .compact .source{margin-top:4px;font-size:16px}
 </style></head><body><main id="app">
-<header><button id="mode" data-action="mode">Phases</button><h1>THE FOREST TREASURY <small style="font-size:.65em;letter-spacing:0">v0.8.1</small></h1><label id="controllerActivate" aria-label="Restore controller focus" title="Restore controller focus"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 6h10c3 0 4 3 5 8s-2 6-4 3l-2-2H8l-2 2c-2 3-5 2-4-3s2-8 5-8Z"/><path d="M7 9v6M4 12h6M16 10h.1M19 13h.1"/></svg><input id="controllerInput" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" tabindex="0" aria-label="Physical controller input"></label><button id="manage" data-action="manage">Add / edit</button><button id="reset" data-action="reset" aria-label="New game">New game</button></header>
+<header><button id="mode" data-action="mode">Phases</button><h1>THE FOREST TREASURY <small style="font-size:.65em;letter-spacing:0">v0.8.2</small></h1><label id="controllerActivate" aria-label="Restore controller focus" title="Restore controller focus"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 6h10c3 0 4 3 5 8s-2 6-4 3l-2-2H8l-2 2c-2 3-5 2-4-3s2-8 5-8Z"/><path d="M7 9v6M4 12h6M16 10h.1M19 13h.1"/></svg><input id="controllerInput" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" tabindex="0" aria-label="Physical controller input"></label><button id="manage" data-action="manage">Add / edit</button><button id="reset" data-action="reset" aria-label="New game">New game</button></header>
 <section id="tiles" aria-label="Counters"></section>
 <section id="phase" hidden><div class="phaseLeft"><span id="phaseInfo"></span><strong id="phaseName"></strong><span id="phaseSteps"></span></div><div class="phaseRight"><ul id="reminder" aria-label="Active reminders"></ul></div></section>
 <section id="controls" aria-label="Controls"><button data-action="minus" aria-label="Decrease">−</button><button data-action="plus" aria-label="Increase">+</button><button data-action="mode" aria-label="Switch mode">Mode</button></section>

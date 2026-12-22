@@ -1,4 +1,4 @@
-const CACHE='ipad-test-treasury-v8-2';
+const CACHE='ipad-test-treasury-v8-3';
 const FILES=['./','./index.html','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
