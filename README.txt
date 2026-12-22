@@ -17,3 +17,5 @@ v0.6.2: Network-first service worker with offline fallback, explicit update chec
  v0.6.4: Phase steps moved into left column; 2rem left padding and vertically centered phase labels. Includes v0.6.3 editor changes.
 
  v0.6.5: Remove phase divider; uppercase action -- card labels, with 2rem top padding.
+
+ v0.7 Controller Edition: factory SIKAI inputs 1/3 adjust or change phase, 2 toggles Monarch, a/b navigate all enabled counters including Life and Opponent (or phases), c switches mode. Uppercase A opens editor, uppercase C toggles Monarch; M and arrows retained. Editor and setup suppress controller actions. Existing storage schema unchanged. Deploy all files together. Physical iPhone testing required.

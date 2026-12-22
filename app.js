@@ -28,7 +28,20 @@ root.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerI
 root.addEventListener('pointerup',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;if(g.steps||g.total>14||Math.hypot(e.clientX-g.x,e.clientY-g.y)>14||!g.target)return;if(g.target.dataset.action)action(g.target.dataset.action);else if(g.target.dataset.index!==undefined){const i=Number(g.target.dataset.index);if(i===0||i===6||selected!==i)select(i);else cycle(1);}});
 root.addEventListener('pointercancel',()=>gesture=null);root.addEventListener('lostpointercapture',()=>gesture=null);
 root.addEventListener('click',e=>{if(e.detail===0){const t=e.target.closest('[data-action]');if(t)action(t.dataset.action);else {const tile=e.target.closest('[data-index]');if(tile){const i=Number(tile.dataset.index);if(i===0||i===6||selected!==i)select(i);else cycle(1);}}}});
-window.addEventListener('keydown',e=>{if(!$('manager').hidden){if(e.key==='Escape'){e.preventDefault();$('closeManager').click();}return;}if(!$('setup').hidden){if(e.key==='Escape')$('cancel').click();return;}if(e.key==='Tab'||((e.key==='Enter'||e.key===' ')&&document.activeElement?.tagName==='BUTTON'))return;const actions={ArrowRight:()=>move(1),ArrowLeft:()=>move(-1),ArrowUp:()=>adjust(1),ArrowDown:()=>adjust(-1),a:manage,A:manage,m:toggle,M:toggle,c:toggleMonarch,C:toggleMonarch};if(actions[e.key]){e.preventDefault();if(!e.repeat||!['m','M','c','C'].includes(e.key))actions[e.key]();}});
+window.addEventListener('keydown',e=>{
+  if(!$('manager').hidden){if(e.key==='Escape'){e.preventDefault();$('closeManager').click();}return;}
+  if(!$('setup').hidden){if(e.key==='Escape'){$('cancel').click();e.preventDefault();}return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
+  const navigate=d=>{if(mode==='phase')move(d);else {const a=[0,6,...pool()];select(a[(a.indexOf(selected)+d+a.length)%a.length]);}};
+  const actions={ArrowRight:()=>move(1),ArrowLeft:()=>move(-1),ArrowUp:()=>adjust(1),ArrowDown:()=>adjust(-1),
+    '1':()=>adjust(-1),'3':()=>adjust(1),'2':toggleMonarch,a:()=>navigate(-1),b:()=>navigate(1),c:toggle,
+    A:manage,C:toggleMonarch,m:toggle,M:toggle};
+  if(Object.prototype.hasOwnProperty.call(actions,e.key)){
+    e.preventDefault();
+    if(!e.repeat||!['2','c','C','m','M','A'].includes(e.key))actions[e.key]();
+  }
+});
 function manage(){const list=$('entries');list.replaceChildren();custom.forEach((name,j)=>{const i=j+11;const row=document.createElement('div');const input=document.createElement('input');input.value=name;input.onchange=()=>{if(input.value.trim()){custom[j]=names[i]=input.value.trim();persist();render();}};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete '+name+'?'))return;custom.splice(j,1);names.splice(i,1);initial.splice(i,1);values.splice(i,1);enabled=enabled.filter(x=>x!==i).map(x=>x>i?x-1:x);selected=0;persist();render();manage();};row.append(input,del);list.append(row);});rules.forEach((r,i)=>{const row=document.createElement('div');const on=document.createElement('input');on.type='checkbox';on.checked=r.on;on.onchange=()=>{r.on=on.checked;persist();render();};const label=document.createElement('span');label.textContent=r.name+' — '+r.action;const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{$('kind').value='reminder';$('entryName').value=r.name;$('entryPhase').value=r.phase;$('entryAction').value=r.action;$('entryForm').dataset.edit=i;kindChange();};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete reminder?'))return;rules.splice(i,1);done=[];persist();render();manage();};row.append(on,label,edit,del);list.append(row);});$('manager').hidden=false;document.body.classList.add('editor-open');$('app').inert=true;resizeEditor();$('closeManager').focus({preventScroll:true});}
 function resizeEditor(){const viewport=window.visualViewport;document.documentElement.style.setProperty('--editor-height',`${viewport?.height||window.innerHeight}px`);}
 window.visualViewport?.addEventListener('resize',resizeEditor);window.addEventListener('resize',resizeEditor);
