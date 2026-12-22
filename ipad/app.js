@@ -36,15 +36,19 @@ $('cancel').onclick=()=>{closeSetup();if(controllerActive)focusController();};$(
 function toggleMonarch(){monarch=!monarch;values[10]=Number(monarch);persist();render();}
 function action(a){if(a==='controller')focusController();if(a==='manage')manage();if(a==='monarch')toggleMonarch();if(a==='minus')adjust(-1);if(a==='plus')adjust(1);if(a==='mode')toggle();if(a==='reset')setup();}
 let gesture=null;
-if(window.PointerEvent){root.addEventListener('pointerdown',e=>{if(gesture||!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,heading:null,turn:0,length:0,total:0,steps:0,target:e.target.closest('[data-action],[data-index]')};root.setPointerCapture(e.pointerId);});
+if(window.PointerEvent){root.addEventListener('pointerdown',e=>{if(e.target.closest('#controllerActivate,#reset,#manage'))return;if(gesture||!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,heading:null,turn:0,length:0,total:0,steps:0,target:e.target.closest('[data-action],[data-index]')};root.setPointerCapture(e.pointerId);});
 root.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,len=Math.hypot(dx,dy);if(len<4)return;const h=Math.atan2(dy,dx);if(g.heading!==null){let delta=h-g.heading;delta=Math.atan2(Math.sin(delta),Math.cos(delta));if(Math.abs(delta)<1.8)g.turn+=delta;else g.turn=0;}g.heading=h;g.x=e.clientX;g.y=e.clientY;g.length+=len;g.total+=len;if(g.length>55&&Math.abs(g.turn)>=4.7){move(Math.sign(g.turn));g.steps++;g.turn=0;g.length=0;}});
 root.addEventListener('pointerup',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;if(g.steps||g.total>14||Math.hypot(e.clientX-g.x,e.clientY-g.y)>14||!g.target)return;if(g.target.dataset.action)action(g.target.dataset.action);else if(g.target.dataset.index!==undefined){const i=Number(g.target.dataset.index);if(i===0||i===6||selected!==i)select(i);else cycle(1);}});
 root.addEventListener('pointercancel',()=>gesture=null);root.addEventListener('lostpointercapture',()=>gesture=null);}
-root.addEventListener('click',e=>{if(!window.PointerEvent||e.detail===0){const t=e.target.closest('[data-action]');if(t)action(t.dataset.action);else {const tile=e.target.closest('[data-index]');if(tile){const i=Number(tile.dataset.index);if(i===0||i===6||selected!==i)select(i);else cycle(1);}}}});
+root.addEventListener('click',e=>{if(e.target.closest('#reset,#manage')||!window.PointerEvent||e.detail===0){const t=e.target.closest('[data-action]');if(t)action(t.dataset.action);else {const tile=e.target.closest('[data-index]');if(tile){const i=Number(tile.dataset.index);if(i===0||i===6||selected!==i)select(i);else cycle(1);}}}});
 const controllerInput=$('controllerInput');
 function updateControllerStatus(){const ready=document.activeElement===$('controllerInput');const b=$('controllerActivate');b.classList.toggle('ready',ready);b.setAttribute('aria-label',ready?'Controller input ready':'Restore controller focus');b.title=ready?'Controller input ready':'Restore controller focus';}
 function focusController(){if(!$('manager').hidden||!$('setup').hidden)return;controllerActive=true;controllerPreferred=true;persist();controllerInput.focus({preventScroll:true});updateControllerStatus();}
-controllerInput.addEventListener('focus',updateControllerStatus);controllerInput.addEventListener('blur',()=>setTimeout(updateControllerStatus,0));
+controllerInput.addEventListener('focus',()=>{
+  if(!controllerActive||!controllerPreferred){controllerActive=true;controllerPreferred=true;persist();}
+  updateControllerStatus();
+});
+controllerInput.addEventListener('click',focusController);controllerInput.addEventListener('blur',()=>setTimeout(updateControllerStatus,0));
 controllerInput.addEventListener('input',()=>{controllerInput.value='';});
 root.addEventListener(window.PointerEvent?'pointerup':'click',()=>{if(controllerActive&&$('manager').hidden&&$('setup').hidden)controllerInput.focus({preventScroll:true});});
 function navigateController(d){if(mode==='phase'){move(d);return;}if(customBrowse){cycle(d);return;}const a=[0,6,...(pool().length?[current()]:[])];const i=a.indexOf(selected);select(a[(i+d+a.length)%a.length]);}
@@ -84,3 +88,11 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('pageshow',check);
   }).catch(console.warn);
 }
+
+function fitTablet(){
+ const h=window.innerHeight,w=window.innerWidth;
+ document.documentElement.style.setProperty('--screen-h',h+'px');
+ root.style.setProperty('--tile-h',Math.round(Math.min(Math.max(w,h)*.33,Math.min(w,h)-190))+'px');
+}
+window.addEventListener('resize',fitTablet);
+fitTablet();

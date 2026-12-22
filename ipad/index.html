@@ -66,13 +66,61 @@ main>header, #tiles,#phase{margin-bottom:10px}
  body:not(.editor-open):not(.setup-open){width:100vh;height:100vw}
  main{width:100vh;height:100vw;--square:29vh;--width:89vh}
 }
+
+#controllerActivate{position:relative;width:44px;height:40px;padding:0;cursor:pointer;border:1px solid #63795d;border-radius:8px;align-items:center;justify-items:center;align-content:center;justify-content:center}
+#controllerActivate.ready{background:#324f37;border-color:#a4d39a}
+#controllerActivate svg{width:24px;height:24px;display:block}
+#controllerActivate #controllerInput{position:absolute;top:0;left:0;width:100%;height:100%;padding:0;margin:0;opacity:.001;pointer-events:auto;cursor:pointer;touch-action:manipulation;color:transparent;caret-color:transparent;border:0;background:transparent}
+#choices label{gap:0}
+#choices label input{margin:0 12px 0 1px}
+.controllerOption input{-webkit-appearance:none;appearance:none;display:block;flex:none;width:52px;height:30px;border:0;padding:0;border-radius:18px}
+.controllerOption input:before{width:24px;height:24px}
+.controllerOption input:checked:before{left:25px}
+.setupFoot{gap:0}
+.setupFoot button+button{margin-left:7px}
+
+main{height:var(--screen-h,100vh);--width:94vw;--square:31vw;gap:0}
+@media(orientation:portrait){main{height:100vw;--width:94vh;--square:31vh}}
+main header{height:52px;gap:0;margin-bottom:20px}
+header h1{font-size:21px}
+#mode,#reset,#manage{height:46px;font-size:17px;padding:0 12px}
+#manage{margin:0 8px}
+#controllerActivate{width:54px;height:46px}
+#controllerActivate svg{width:30px;height:30px}
+#tiles,#controls{grid-gap:14px}
+#tiles,#phase{margin-bottom:16px}
+#tiles .tile{height:var(--tile-h,31vw);aspect-ratio:auto;gap:0;min-width:0;padding:0 8px;border-radius:14px}
+#tiles .tile .label{display:block;font:600 21px/1.26 system-ui;letter-spacing:1px;white-space:normal;word-break:break-word;max-width:100%;margin-bottom:18px}
+#tiles .tile .number{display:block;font:normal 116px/1 Georgia,serif}
+#tiles .tile .number.toggleValue{font-size:76px}
+#controls button{height:66px;font-size:42px}
+#controls button:last-child{font-size:23px}
+#setup{height:var(--screen-h,100vh);padding:18px 24px 24px;gap:0;display:flex;flex-direction:column}
+#setup>*{margin-bottom:0}
+.setupHead{height:54px}
+.setupHead h1{font-size:26px}
+.setupHead span{font-size:16px}
+#setup .controllerOption{display:flex;flex:0 0 auto;min-height:76px;padding:12px 18px;font-size:19px;margin:12px 0 4px}
+.controllerOption small{font-size:15px;margin-top:3px}
+.controllerOption input{width:62px;height:36px;border-radius:20px}
+.controllerOption input:before{width:30px;height:30px}
+.controllerOption input:checked:before{left:29px}
+#choices{flex:1 1 0%;min-height:0;padding:0 2px 12px}
+.choiceGroup h2{font-size:15px;margin:14px 0 8px}
+.choiceGrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:9px}
+#choices label{min-height:54px;padding:9px 12px;font:17px/1.25 system-ui}
+#choices label input{width:23px;height:23px;margin-right:14px}
+#setup .setupFoot{flex:none;padding:14px 0 0;margin-top:8px}
+#setup button{height:52px;min-width:110px;padding:0 18px;font-size:17px;white-space:nowrap}
+#setup #start{min-width:174px;background:#d9c18c;color:#14271e;font-weight:bold}
+@media(max-width:850px){.choiceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main id="app">
-<header><button id="mode" data-action="mode">Phases</button><h1>THE FOREST TREASURY <small style="font-size:.65em;letter-spacing:0">v0.8 iPad test</small></h1><button id="controllerActivate" data-action="controller" type="button" aria-label="Restore controller focus" title="Restore controller focus"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 6h10c3 0 4 3 5 8s-2 6-4 3l-2-2H8l-2 2c-2 3-5 2-4-3s2-8 5-8Z"/><path d="M7 9v6M4 12h6M16 10h.1M19 13h.1"/></svg></button><button id="manage" data-action="manage">Add / edit</button><button id="reset" data-action="reset" aria-label="New game">New game</button></header>
+<header><button id="mode" data-action="mode">Phases</button><h1>THE FOREST TREASURY <small style="font-size:.65em;letter-spacing:0">v0.8.1</small></h1><label id="controllerActivate" aria-label="Restore controller focus" title="Restore controller focus"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 6h10c3 0 4 3 5 8s-2 6-4 3l-2-2H8l-2 2c-2 3-5 2-4-3s2-8 5-8Z"/><path d="M7 9v6M4 12h6M16 10h.1M19 13h.1"/></svg><input id="controllerInput" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" tabindex="0" aria-label="Physical controller input"></label><button id="manage" data-action="manage">Add / edit</button><button id="reset" data-action="reset" aria-label="New game">New game</button></header>
 <section id="tiles" aria-label="Counters"></section>
 <section id="phase" hidden><div class="phaseLeft"><span id="phaseInfo"></span><strong id="phaseName"></strong><span id="phaseSteps"></span></div><div class="phaseRight"><ul id="reminder" aria-label="Active reminders"></ul></div></section>
 <section id="controls" aria-label="Controls"><button data-action="minus" aria-label="Decrease">−</button><button data-action="plus" aria-label="Increase">+</button><button data-action="mode" aria-label="Switch mode">Mode</button></section>
 <div id="status" role="status" aria-live="polite"></div>
-</main><input id="controllerInput" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="Physical controller input"><section id="setup" hidden><div class="setupHead"><h1>New Game</h1><span id="choiceCount"></span></div><label class="controllerOption"><span><strong>Physical controller</strong><small>Enable keyboard controls</small></span><input id="controllerPreference" type="checkbox" role="switch"></label><div id="choices"></div><div class="setupFoot"><button id="clearChoices" type="button">Clear all</button><button id="allChoices" type="button">Select all</button><span></span><button id="cancel">Cancel</button><button id="start">Start game →</button></div></section><section id="manager" hidden><div class="managerHead"><h1>CUSTOM BOARD</h1><button id="closeManager">Close · Esc</button></div><div class="managerBody"><div id="entries"></div><form id="entryForm"><label>Type <select id="kind"><option value="counter">Counter</option><option value="reminder">Card reminder</option></select></label><label>Name <input id="entryName" required maxlength="60"></label><div id="ruleFields" hidden><label>Phase <select id="entryPhase"><option value="0">Untap / upkeep / draw</option><option value="1">Main 1</option><option value="2">Combat</option><option value="3">Main 2</option><option value="4">End step</option></select></label><label>Action <textarea id="entryAction" maxlength="160"></textarea></label></div><button type="submit">Save entry</button></form></div></section><script>
+</main><section id="setup" hidden><div class="setupHead"><h1>New Game</h1><span id="choiceCount"></span></div><label class="controllerOption"><span><strong>Physical controller</strong><small>Enable keyboard controls</small></span><input id="controllerPreference" type="checkbox" role="switch"></label><div id="choices"></div><div class="setupFoot"><button id="clearChoices" type="button">Clear all</button><button id="allChoices" type="button">Select all</button><span></span><button id="cancel">Cancel</button><button id="start">Start game →</button></div></section><section id="manager" hidden><div class="managerHead"><h1>CUSTOM BOARD</h1><button id="closeManager">Close · Esc</button></div><div class="managerBody"><div id="entries"></div><form id="entryForm"><label>Type <select id="kind"><option value="counter">Counter</option><option value="reminder">Card reminder</option></select></label><label>Name <input id="entryName" required maxlength="60"></label><div id="ruleFields" hidden><label>Phase <select id="entryPhase"><option value="0">Untap / upkeep / draw</option><option value="1">Main 1</option><option value="2">Combat</option><option value="3">Main 2</option><option value="4">End step</option></select></label><label>Action <textarea id="entryAction" maxlength="160"></textarea></label></div><button type="submit">Save entry</button></form></div></section><script>
 window.addEventListener("error",function(e){
  var msg=document.createElement("div");
  msg.style.cssText="position:fixed;left:0;top:0;background:#fff;color:#522;padding:10px;z-index:100";
